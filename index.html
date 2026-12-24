@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Agrawal Real Estate &amp; Finance — Corporate Rentals | Powai, Kanjurmarg, Bhandup</title>
+<meta name="description" content="Executive & corporate rental flats in Powai, Kanjurmarg & Bhandup. Runwal Forest, Runwal Bliss, Kalpataru Crest, Hiranandani, Kanakia & more. Direct WhatsApp inquiry.">
+<meta name="theme-color" content="#0B1E36">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1E36;
+    --navy-soft: #132C4D;
+    --gold: #D4AF5A;
+    --gold-bg: #FBF6E8;
+    --bg: #F4F6FA;
+    --card: #FFFFFF;
+    --ink: #0F2035;
+    --muted: #58697E;
+    --line: rgba(11, 30, 54, 0.09);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink);
+    line-height: 1.5; padding-bottom: 84px;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: "Outfit", sans-serif; letter-spacing: -0.02em; }
+  .wrap { width: min(1140px, 92vw); margin: 0 auto; }
+
+  header {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(11, 30, 54, 0.96); backdrop-filter: blur(12px);
+    color: #fff; border-bottom: 1px solid rgba(212,175,90,0.22);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 10px; }
+  .brand b { display: block; font-family: "Outfit", sans-serif; font-size: 16px; color: #fff; line-height: 1.1; }
+  .brand span { font-size: 10px; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+  .nav-cta {
+    padding: 8px 14px; border-radius: 999px;
+    background: var(--gold); color: var(--navy);
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+
+  /* Hero */
+  .hero { background: var(--navy); color: #fff; padding-bottom: 36px; }
+  .hero-media { position: relative; aspect-ratio: 4 / 3; max-height: 460px; overflow: hidden; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-media::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(11,30,54,0.2) 0%, rgba(11,30,54,0.5) 55%, var(--navy) 100%);
+  }
+  .hero-copy { position: relative; margin-top: -64px; z-index: 2; }
+  .pill {
+    display: inline-block; padding: 5px 12px; border-radius: 999px;
+    background: rgba(212,175,90,0.2); border: 1px solid rgba(212,175,90,0.55);
+    color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero h1 { font-size: clamp(30px, 7.6vw, 52px); line-height: 1.04; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { margin-top: 10px; font-size: 14.5px; color: rgba(255,255,255,0.82); max-width: 48ch; }
+  .hero-meta { margin-top: 14px; font-size: 12.5px; color: #F5E0A3; font-weight: 600; }
+
+  /* Sticky Filter Bar */
+  .filter-panel {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px; margin-top: -16px; position: relative; z-index: 5;
+    box-shadow: 0 12px 32px rgba(11,30,54,0.08);
+  }
+  .filter-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .f-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 8px 0 6px; display: block; }
+  .f-label:first-child { margin-top: 0; }
+  .chip {
+    flex-shrink: 0; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+  .count-line {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; color: var(--muted);
+  }
+  .count-line b { color: var(--navy); }
+  .reset-btn { background: none; border: none; color: #1D4ED8; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+
+  /* Listings */
+  section { padding: 38px 0; }
+  .listings { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+  .prop-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; box-shadow: 0 8px 24px rgba(11,30,54,0.04);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .prop-card.hidden { display: none; }
+  .prop-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .prop-area {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--gold-bg); color: #8A6518;
+  }
+  .prop-rent {
+    font-family: "Outfit", sans-serif; font-size: 22px; font-weight: 700;
+    color: var(--navy); line-height: 1; white-space: nowrap;
+  }
+  .prop-rent small { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: 10.5px; color: var(--muted); font-weight: 500; text-align: right; margin-top: 2px; }
+  .prop-card h3 { font-size: 19px; color: var(--navy); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    background: var(--bg); padding: 5px 10px; border-radius: 8px;
+  }
+  .prop-cta {
+    margin-top: 4px; padding: 12px; border-radius: 12px;
+    background: #16A34A; color: #fff; text-align: center;
+    font-size: 13.5px; font-weight: 700;
+  }
+  .empty { text-align: center; padding: 36px 20px; color: var(--muted); display: none; }
+
+  /* Hubs + Interior Showcase */
+  .showcase {
+    background: var(--navy); color: #fff; border-radius: 22px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr;
+  }
+  .showcase img { aspect-ratio: 16 / 10; object-fit: cover; }
+  .showcase-copy { padding: 24px 20px; }
+  .hub-list { list-style: none; display: grid; gap: 8px; margin-top: 14px; font-size: 14px; color: rgba(255,255,255,0.86); }
+  .hub-list li::before { content: "✦ "; color: var(--gold); }
+
+  footer {
+    background: #071426; color: rgba(255,255,255,0.68);
+    padding: 32px 0 26px; text-align: center; font-size: 13px;
+  }
+  footer b { color: #fff; font-size: 18px; display: block; margin-bottom: 4px; }
+
+  /* Mobile Sticky Bar */
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+    background: rgba(11,30,54,0.97); backdrop-filter: blur(12px);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px;
+  }
+  .dock a { padding: 12px; border-radius: 12px; text-align: center; font-size: 14px; font-weight: 700; }
+  .dock-call { background: var(--gold); color: var(--navy); }
+  .dock-wa { background: #16A34A; color: #fff; }
+
+  @media (min-width: 760px) {
+    body { padding-bottom: 0; }
+    .dock { display: none; }
+    .hero-media { aspect-ratio: 21 / 9; }
+    .listings { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .showcase { grid-template-columns: 1.05fr 0.95fr; align-items: center; }
+    .showcase img { height: 100%; aspect-ratio: auto; }
+  }
+  @media (min-width: 1020px) {
+    .listings { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <b>Agrawal Real Estate</b>
+      <span>&amp; Finance · Corporate Rentals</span>
+    </a>
+    <a class="nav-cta" href="tel:+919321616527">Call 93216 16527</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-media">
+      <img src="assets/hero.jpg" alt="Upscale Powai Mumbai high-rise luxury residential towers at twilight overlooking lake">
+    </div>
+    <div class="wrap hero-copy">
+      <span class="pill">Executive &amp; Corporate Rental Special</span>
+      <h1>Premium Flats.<br><span>Close to Business.</span></h1>
+      <p>Verified 2 BHK &amp; 3 BHK rentals for corporate professionals, executives, expats &amp; families across Powai, Kanjurmarg &amp; Bhandup.</p>
+      <p class="hero-meta">📍 Powai &nbsp;|&nbsp; Kanjurmarg &nbsp;|&nbsp; Bhandup</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="filter-panel">
+      <span class="f-label">Filter by Area</span>
+      <div class="filter-row" id="areaFilters">
+        <button class="chip active" data-area="all">All Areas</button>
+        <button class="chip" data-area="Powai">Powai</button>
+        <button class="chip" data-area="Kanjurmarg">Kanjurmarg</button>
+        <button class="chip" data-area="Bhandup">Bhandup</button>
+      </div>
+
+      <span class="f-label">Configuration &amp; Budget</span>
+      <div class="filter-row" id="bhkFilters">
+        <button class="chip active" data-bhk="all">All Flats</button>
+        <button class="chip" data-bhk="2 BHK">2 BHK</button>
+        <button class="chip" data-bhk="3 BHK">3 BHK</button>
+        <button class="chip" data-furn="Fully Furnished">Fully Furnished</button>
+        <button class="chip" data-max="90">Under ₹90K</button>
+      </div>
+
+      <div class="count-line">
+        <span>Showing <b id="visCount">10</b> of 10 verified flats</span>
+        <button class="reset-btn" id="resetBtn" type="button">Reset Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding-top:16px;">
+    <div class="wrap">
+      <div class="listings" id="listings"></div>
+      <div class="empty" id="emptyMsg">No exact match for these filters — tap Reset Filters to see all 10 corporate flats.</div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px;">
+    <div class="wrap">
+      <div class="showcase">
+        <img src="assets/interior.jpg" alt="Luxury furnished 2BHK corporate apartment living room with skyline view" loading="lazy">
+        <div class="showcase-copy">
+          <span class="pill">Strategic Connectivity</span>
+          <h2 style="font-size:28px;margin-top:4px;">Your Ideal Home Close to Your Workplace</h2>
+          <ul class="hub-list">
+            <li>Hiranandani Business Park, Powai</li>
+            <li>Powai Corporate &amp; IT Hub</li>
+            <li>Kanjurmarg–Vikhroli Commercial Corridor</li>
+            <li>Andheri East Business District</li>
+            <li>SEEPZ &amp; MIDC Employment Hubs</li>
+          </ul>
+          <a href="https://wa.me/919321616527?text=Namaste%20Nikhil%20ji%2C%20I%20am%20looking%20for%20a%20corporate%20rental%20flat%20in%20Powai%2FKanjurmarg%2FBhandup." class="prop-cta" style="display:inline-block;margin-top:20px;padding:12px 22px;border-radius:999px;">Schedule Exclusive Site Visit →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Agrawal Real Estate and Finance</b>
+    <p>Live Close to Business. Enjoy Premium Living.</p>
+    <p style="margin-top:8px;color:var(--gold);font-weight:700;">📞 +91 93216 16527 · Call / WhatsApp</p>
+    <p style="margin-top:14px;opacity:0.55;font-size:11.5px;">Sample preview prepared by PrimeCraft Studio · Final site uses real property photos.</p>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="dock-call" href="tel:+919321616527">Call Nikhil ji</a>
+  <a class="dock-wa" href="https://wa.me/919321616527?text=Namaste%20Nikhil%20ji%2C%20please%20share%20available%20rental%20flats.">WhatsApp</a>
+</div>
+
+<script>
+  const flats = [
+    { name: "Runwal Forest", area: "Kanjurmarg", bhk: "2 BHK", furn: "Semi-Furnished", rent: "₹65K", val: 65 },
+    { name: "Runwal Bliss", area: "Kanjurmarg", bhk: "2 BHK", furn: "Fully Furnished", rent: "₹85K", val: 85 },
+    { name: "Kalpataru Crest", area: "Bhandup", bhk: "3 BHK", furn: "Fully Furnished", rent: "₹85K", val: 85 },
+    { name: "Powai Suncity", area: "Powai", bhk: "3 BHK", furn: "Semi-Furnished", rent: "₹90K", val: 90 },
+    { name: "Powai – Near Shipping Corp.", area: "Powai", bhk: "Corporate Unit", furn: "Semi-Furnished", rent: "₹95K", val: 95 },
+    { name: "Powai Hiranandani", area: "Powai", bhk: "2 BHK", furn: "Fully Furnished", rent: "₹1.30L", val: 130 },
+    { name: "Powai Chandivali (3 BHK)", area: "Powai", bhk: "3 BHK", furn: "Fully Furnished", rent: "₹1.50L", val: 150 },
+    { name: "Powai Kanakia", area: "Powai", bhk: "2 BHK", furn: "Fully Furnished", rent: "₹1.10L", val: 110 },
+    { name: "Powai Chandivali (2 BHK)", area: "Powai", bhk: "2 BHK", furn: "Semi-Furnished", rent: "₹75K", val: 75 },
+    { name: "Shraddha Vardhaan, Bhandup", area: "Bhandup", bhk: "2 BHK", furn: "Semi-Furnished", rent: "₹45K", val: 45 }
+  ];
+
+  const listEl = document.getElementById('listings');
+  const visCount = document.getElementById('visCount');
+  const emptyMsg = document.getElementById('emptyMsg');
+
+  listEl.innerHTML = flats.map((f, i) => {
+    const waText = encodeURIComponent(`Namaste Nikhil ji, I am interested in ${f.name} (${f.bhk}, ${f.furn}, ${f.rent}/month). Please share photos & site visit timing.`);
+    return `
+      <article class="prop-card" data-area="${f.area}" data-bhk="${f.bhk}" data-furn="${f.furn}" data-val="${f.val}">
+        <div class="prop-top">
+          <span class="prop-area">${f.area}</span>
+          <div class="prop-rent">${f.rent}<small>per month</small></div>
+        </div>
+        <h3>${i + 1}. ${f.name}</h3>
+        <div class="tags">
+          <span class="tag">${f.bhk}</span>
+          <span class="tag">${f.furn}</span>
+          <span class="tag">Company Lease OK</span>
+        </div>
+        <a class="prop-cta" href="https://wa.me/919321616527?text=${waText}">Inquire on WhatsApp →</a>
+      </article>
+    `;
+  }).join('');
+
+  let fArea = 'all', fBhk = 'all', fFurn = null, fMax = Infinity;
+  function applyFilters() {
+    let shown = 0;
+    document.querySelectorAll('.prop-card').forEach(c => {
+      const okArea = fArea === 'all' || c.dataset.area === fArea;
+      const okBhk = fBhk === 'all' || c.dataset.bhk === fBhk;
+      const okFurn = !fFurn || c.dataset.furn === fFurn;
+      const okVal = +c.dataset.val <= fMax;
+      const show = okArea && okBhk && okFurn && okVal;
+      c.classList.toggle('hidden', !show);
+      if (show) shown++;
+    });
+    visCount.textContent = shown;
+    emptyMsg.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  document.querySelectorAll('#areaFilters .chip').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('#areaFilters .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    fArea = btn.dataset.area;
+    applyFilters();
+  }));
+
+  document.querySelectorAll('#bhkFilters .chip').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('#bhkFilters .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    fBhk = btn.dataset.bhk || 'all';
+    fFurn = btn.dataset.furn || null;
+    fMax = btn.dataset.max ? +btn.dataset.max : Infinity;
+    applyFilters();
+  }));
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    fArea = 'all'; fBhk = 'all'; fFurn = null; fMax = Infinity;
+    document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+    document.querySelector('#areaFilters [data-area="all"]').classList.add('active');
+    document.querySelector('#bhkFilters [data-bhk="all"]').classList.add('active');
+    applyFilters();
+  });
+</script>
+</body>
+</html>
